@@ -1,0 +1,353 @@
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #8B0000;
+    --secondary-color: #111;
+    --accent-color: #D32F2F;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #111, #220000);
+    overflow: hidden;
+    color: white;
+}
+
+/* Smooth Fade-In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Container Styling */
+.container {
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    background: var(--glass-bg);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius:0.5rem;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    transition: all 0.4s ease-in-out;
+}
+
+.container:hover {
+    box-shadow: 0 0 200px rgba(255, 0, 0, 0.5);
+}
+
+.container form input {
+    text-align:center;
+    font-family:Space Grotesk;
+}
+
+/* Heading */
+h2 {
+    color: #ff1a1a;
+    margin-bottom: 15px;
+    font-size: 36px;
+    font-family:Orbitron;
+}
+
+/* Form Input Fields */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Input Focus Effect */
+input:focus {
+    outline: none;
+    border: 1px solid var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+/* Book Now Button */
+.btn{
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    background: linear-gradient(45deg, #ff1a1a, #cc0000);
+    color: white;
+    font-size: 12px;
+    font-weight:bold;
+    font-family: Orbitron;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: linear-gradient(45deg, #cc0000, #ff3333);
+    transform: scale(1.05);
+    box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.6);
+}
+
+/* Message Styling */
+.message {
+    margin-top: 10px;
+    color: yellow;
+    font-size: 14px;
+}
+
+/* Seat Selection Button */
+.seat-select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    background: linear-gradient(45deg, #ff1a1a, #cc0000);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.seat-select a {
+    color: white;
+    font-size: 12px;
+    font-family: Orbitron;
+    text-decoration: none;
+}
+
+.seat-select:hover {
+    background: linear-gradient(45deg, #cc0000, #ff3333);
+    transform: scale(1.05);
+    box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+header {
+    background: rgba(20, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 0px 10px rgba(255, 0, 0, 0.5);
+    padding: 15px 30px;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+header h1 {
+    color: #ff1a1a;
+    font-size: 24px;
+    font-family: Orbitron;
+    letter-spacing:4px;
+    text-transform: uppercase;
+}
+
+header p {
+    color: #ddd;
+    font-size: 14px;
+    margin-top: 5px;
+    font-family:Cinzel;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+}
+
+.logo {
+    color: #ff1a1a;
+    font-size: 20px;
+    font-family: Josefin Sans;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-family: Kaushan Script;
+    font-size: 16px;
+    padding: 8px 15px;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #ff3333;
+    text-shadow: 0px 0px 8px rgba(255, 0, 0, 0.8);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(20, 0, 0, 0.9);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    display: none;
+    list-style: none;
+    border-radius: 5px;
+    width: 180px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li {
+    padding: 10px;
+}
+
+.dropdown-menu a {
+    color: white;
+    display: block;
+    transition: all 0.3s ease-in-out;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ff3333;
+}
+
+/* Mobile Navbar */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: rgba(20, 0, 0, 0.9);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        border-radius: 5px;
+        text-align: left;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .dropdown-menu {
+        position: relative;
+        width: 100%;
+    }
+}
+/* Prevents flash on page load */
+body {
+    background: #121212; /* Dark theme */ 
+}
+
+/* Smooth fade-in effect for all elements */
+*[id], *[class] { 
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInMove 1s ease-out forwards;
+}
+
+/* Staggered animation effect */
+*[id]:nth-child(1), *[class]:nth-child(1) { animation-delay: 0.2s; }
+*[id]:nth-child(2), *[class]:nth-child(2) { animation-delay: 0.4s; }
+*[id]:nth-child(3), *[class]:nth-child(3) { animation-delay: 0.6s; }
+*[id]:nth-child(4), *[class]:nth-child(4) { animation-delay: 0.8s; }
+*[id]:nth-child(5), *[class]:nth-child(5) { animation-delay: 1s; }
+
+@keyframes fadeInMove {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Preloader to prevent white flash */
+#preloader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #121212; /* Dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Preloader animation */
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid red;
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+

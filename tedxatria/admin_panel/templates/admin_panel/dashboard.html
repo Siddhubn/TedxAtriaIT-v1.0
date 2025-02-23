@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Agu+Display&family=Caveat:wght@400..700&family=Cinzel:wght@400..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Kaushan+Script&family=Orbitron:wght@400..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Space+Grotesk:wght@300..700&family=Special+Elite&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #0d0d0d;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            margin: 30px auto;
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+            background: rgba(31, 31, 31, 0.9);
+            box-shadow: 0 0 30px red;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        h1{
+            text-transform: uppercase;
+            font-family:Orbitron;
+            letter-spacing: 2px;
+            color:#ff1a1a;
+        }
+        h3 {
+            text-transform: uppercase;
+            font-family:Orbitron;
+            letter-spacing: 2px;
+        }
+        button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: darkred;
+            transform: scale(1.1);
+        }
+        .table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+        .table th {
+            background: red;
+        }
+        .seat-map {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            margin: 20px auto;
+            justify-content: center;
+            font-family:Cinzel;
+            padding: 20px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .seat {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 0, 0, 0.5);
+            border: 2px solid red;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+        .seat:hover {
+            background: red;
+            transform: scale(1.1);
+        }
+        .booked {
+            background: darkred !important;
+            border-color: black;
+            cursor: not-allowed;
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        /* Seat Form */
+.seat-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.seat-input {
+    background: rgba(255, 0, 0, 0.2);
+    border: 1px solid red;
+    padding: 10px;
+    border-radius: 5px;
+    font-family:Cinzel;
+    color: white;
+    width: 200px;
+    text-align: center;
+}
+
+.add-seat-btn {
+    background: red;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s ease-in-out;
+}
+
+.add-seat-btn:hover {
+    background: darkred;
+}
+
+/* Seat Grid - Auditorium Blueprint */
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 10px;
+    padding: 20px;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.seat {
+    background: rgba(255, 0, 0, 0.3);
+    border: 2px solid red;
+    padding: 10px;
+    font-family:Cinzel;
+    margin:10px;
+    border-radius: 5px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease-in-out;
+}
+
+.seat:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px red;
+}
+
+/* Booked Seat */
+.booked {
+    background: rgba(100, 0, 0, 0.7);
+    border: 2px solid darkred;
+    color: gray;
+}
+
+/* Delete Seat Button */
+.delete-seat-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: darkred;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    line-height: 20px;
+    font-size: 12px;
+    transition: 0.3s ease-in-out;
+}
+
+.delete-seat-btn:hover {
+    background: red;
+}
+
+.table tr{
+    font-family: Ubuntu;
+}
+/* Apply animation to all elements when the page loads */
+* {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInMove 1s ease-out forwards;
+}
+
+/* Staggered delay for elements appearing one by one */
+*:nth-child(1) { animation-delay: 0.2s; }
+*:nth-child(2) { animation-delay: 0.4s; }
+*:nth-child(3) { animation-delay: 0.6s; }
+*:nth-child(4) { animation-delay: 0.8s; }
+*:nth-child(5) { animation-delay: 1s; }
+
+@keyframes fadeInMove {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <hr>
+        <h3>Manage Seats</h3>
+        
+        <form method="POST" action="{% url 'admin_panel:create_seat' %}">
+            {% csrf_token %}
+            <input type="text" name="seat_number" placeholder="Enter Seat Number" required class="seat-input">
+            <button type="submit">Add Seat</button>
+        </form>
+
+        <div class="seat-map">
+            {% for seat in seats %}
+            <div class="seat {% if seat.is_booked %}booked{% endif %}">
+                <pre style="font-size:15px;">| </pre>
+                {{ seat.seat_number }}
+                <pre style="font-size:15px;"> |</pre>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h3>Manage Seats</h3>
+
+<form method="POST" action="{% url 'admin_panel:create_seat' %}" class="seat-form">
+    {% csrf_token %}
+    <input type="text" name="seat_number" placeholder="Enter Seat Number" required class="seat-input">
+    <button type="submit" class="add-seat-btn">Add Seat</button>
+</form>
+
+<div class="seat-grid">
+    {% for seat in seats %}
+    <div class="seat {% if seat.is_booked %}booked{% endif %}">
+        <span class="seat-number">{{ seat.seat_number }}</span>
+        <a href="#" class="delete-seat-btn" onclick="confirmSeatDelete('{% url 'admin_panel:delete_seat' seat.id %}')">
+            <span>✖</span>             
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+        <h3>Booked Tickets</h3>
+        <table class="table">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Seat</th>
+                <th>Actions</th>
+            </tr>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.name }}</td>
+                <td>{{ ticket.email }}</td>
+                <td>{{ ticket.seat_number }}</td>
+                <td>
+                    <a href="{% url 'admin_panel:cancel_ticket' ticket.id %}"><button>Cancel</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="actions">
+            <a href="{% url 'admin_panel:admin_logout' %}"><button>Logout</button></a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmSeatDelete(deleteUrl) {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This action will permanently delete the seat!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "red",
+            cancelButtonColor: "gray",
+            confirmButtonText: "Yes, delete it!",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = deleteUrl;
+            }
+        });
+        return false;
+    }
+</script>
+
+</body>
+</html>
