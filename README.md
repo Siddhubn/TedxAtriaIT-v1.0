@@ -1,4 +1,4 @@
-**Live site:** https://siddhubn.github.io/TedxAtriaIT-v1.0/
+**More Clarity at :** https://siddhubn.github.io/TedxAtriaIT-v1.0/
 
 # TEDxAtriaIT Ticketing Demo
 
