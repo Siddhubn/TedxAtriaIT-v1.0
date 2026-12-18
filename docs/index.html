@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEDxAtriaIT — Seat booking and QR tickets</title>
+  <meta name="description" content="Django demo for TEDxAtriaIT. Visitors pick a numbered seat, a form marks the ticket paid, and the app stores a QR PNG. Checkout does not charge a card.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/TedxAtriaIT-v1.0/">
+  <meta property="og:title" content="TEDxAtriaIT">
+  <meta property="og:description" content="Django demo for TEDxAtriaIT. Visitors pick a numbered seat, a form marks the ticket paid, and the app stores a QR PNG. Checkout does not charge a card.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/TedxAtriaIT-v1.0/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">TEDxAtriaIT</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Python · Django</p>
+          <h1 id="content" tabindex="-1">TEDxAtriaIT</h1>
+          <p class="tagline">Reserve a numbered seat, mark the ticket paid, and store a QR code for the demo.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Python</li>
+            <li>Django</li>
+            <li>SQLite</li>
+            <li>qrcode</li>
+            <li>Pillow</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/TedxAtriaIT-v1.0">View on GitHub</a>
+            <!-- Live Preview: add <a class="btn btn-live" href="REAL_URL">Live Preview</a> only when a real deployed URL exists. See TEMPLATE.md. -->
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="24" y="28" width="112" height="104" rx="8" stroke="#ffffff" stroke-width="3"/>
+            <path d="M24 64h112" stroke="#e10600" stroke-width="3"/>
+            <circle cx="24" cy="64" r="7" fill="#0b0b0b" stroke="#ffffff" stroke-width="3"/>
+            <circle cx="136" cy="64" r="7" fill="#0b0b0b" stroke="#ffffff" stroke-width="3"/>
+            <rect x="40" y="78" width="80" height="8" fill="#e10600"/>
+            <g fill="#ffffff">
+              <rect x="40" y="96" width="14" height="14"/>
+              <rect x="60" y="96" width="14" height="14"/>
+              <rect x="80" y="96" width="14" height="14"/>
+              <rect x="100" y="96" width="14" height="14"/>
+              <rect x="40" y="114" width="14" height="14"/>
+              <rect x="60" y="114" width="14" height="14"/>
+              <rect x="80" y="114" width="14" height="14"/>
+            </g>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Seats</dt>
+              <dd>50 numbers, 1 through 50</dd>
+            </div>
+            <div>
+              <dt>Price</dt>
+              <dd>₹499.00 on the ticket</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>prints in the server console</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>TEDxAtriaIT is a Django project for booking seats at one named event. The homepage is static copy. The seat list, the booking form, and the staff screens read and write SQLite.</p>
+          <p>A booking saves a <code>Ticket</code> before anyone presses Pay Now. The row starts with <code>is_paid</code> false. Pay Now sets that flag, marks the matching <code>Seat</code> booked, and calls <code>send_mail</code>. The email backend is Django's console backend, so the message shows up in the terminal that is running the server. The form does not talk to a payment provider.</p>
+          <p>Saving a ticket with an empty <code>qr_code</code> builds a PNG. The text inside the code is <code>Ticket for {event} - Seat: {seat_number} - Name: {name}</code>. The file name is <code>qr_{name}_{seat_number}.png</code> under <code>qrcodes/</code>. The only event choice on the model is <code>TedxAtriaIT</code>.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Homepage</h3>
+            <p>At <code>/</code>, <code>content.views.homepage</code> renders <code>content/homepage.html</code>. The page says Saturday, November 9, 2024, from 9:00 AM, Seminar Hall 1, Atria Institute of Technology, Bengaluru. Register Now links to <code>/seatselect/</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Seat list</h3>
+            <p>At <code>/seatselect/</code>, <code>Seat.create_seats()</code> inserts seats <code>"1"</code> through <code>"50"</code> when the table is empty. Paid tickets set <code>is_booked</code>. The template loops only seats that are still free.</p>
+          </article>
+          <article class="card">
+            <h3>Booking form</h3>
+            <p>At <code>/ticketbook/</code>, the form posts <code>name</code>, <code>email</code>, and <code>seat_number</code>. The view accepts the seat only when a <code>Seat</code> row exists and <code>is_booked</code> is false. It then creates the ticket and redirects to the payment page.</p>
+          </article>
+          <article class="card">
+            <h3>Pay Now</h3>
+            <p>At <code>/ticketbook/payment/&lt;ticket_id&gt;/</code>, the page shows the name, the seat, and <code>₹{{ ticket.amount }}</code>. The model default is <code>499.00</code>. A POST marks the ticket paid and the seat booked, then redirects to the ticket page.</p>
+          </article>
+          <article class="card">
+            <h3>Ticket page</h3>
+            <p>At <code>/ticketbook/ticket/&lt;ticket_id&gt;/</code>, the template prints the event, seat, name, email, and <code>ticket.qr_code.url</code>. Nothing in the repo reads that PNG back.</p>
+          </article>
+          <article class="card">
+            <h3>Staff screens</h3>
+            <p><code>/admin/login/</code> accepts a user with <code>is_staff</code>. <code>/admin/dashboard/</code> lists seats and tickets, adds a seat, deletes a seat, and cancels a ticket. Django's admin site is mounted at <code>/django-admin/</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this yourself. The README calls it a prototype and says to use fictional attendees. There is no hosted booking URL in the repo.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Walk through a booking</h3>
+            <p>Open the homepage, check the seat numbers, submit the form, and press Pay Now. The ticket page then shows the stored QR image.</p>
+          </article>
+          <article class="card">
+            <h3>Hold a seat list</h3>
+            <p><code>Seat.create_seats()</code> fills an empty table with 50 seats. The staff dashboard can add another number or delete one.</p>
+          </article>
+          <article class="card">
+            <h3>Cancel from the dashboard</h3>
+            <p>A staff user opens a ticket row and follows Cancel. That deletes the ticket and sets <code>is_booked</code> back to false for that seat number.</p>
+          </article>
+          <article class="card">
+            <h3>Read the confirmation locally</h3>
+            <p>The mail body is printed by <code>django.core.mail.backends.console.EmailBackend</code>. It does not leave the machine unless you change that backend.</p>
+          </article>
+        </div>
+        <p class="prose">The homepage date, time, and venue are written into the template. They are not loaded from <code>Ticket</code> or <code>Seat</code>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>Python 3.10–3.13, as the README states. <code>settings.py</code> was generated with Django 5.1.6.</li>
+            <li>A new virtualenv. The README says not to reuse the checked-in <code>venv</code>. That folder's <code>pyvenv.cfg</code> records Python 3.12.0.</li>
+            <li>There is no <code>requirements.txt</code>. The install line below is the one in the README: <code>Django&gt;=5.1,&lt;5.2</code> and <code>qrcode[pil]</code>.</li>
+          </ul>
+          <p><code>settings.py</code> does not set <code>MEDIA_URL</code> or <code>MEDIA_ROOT</code>. With <code>DEBUG = True</code>, <code>tedxatria/urls.py</code> passes <code>settings.MEDIA_URL</code> to <code>static()</code>. Django's default for that setting is an empty string, and <code>static()</code> raises <code>ImproperlyConfigured</code> on an empty prefix. The local settings file in the next step is what lets <code>runserver</code> start.</p>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone and install</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-install" aria-label="Copy install commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-install">git clone https://github.com/Siddhubn/TedxAtriaIT-v1.0.git
+cd TedxAtriaIT-v1.0
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install 'Django&gt;=5.1,&lt;5.2' 'qrcode[pil]'
+cd tedxatria</code></pre>
+        </div>
+
+        <p>Save the next block as <code>tedxatria/local_settings.py</code> next to <code>settings.py</code>. From the repo root that path is <code>tedxatria/tedxatria/local_settings.py</code>. The README says to leave this file untracked. It points SQLite at <code>local.sqlite3</code> instead of the checked-in <code>db.sqlite3</code>, and it sets the media path the ticket image needs.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Local settings</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-settings" aria-label="Copy local settings">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-settings">from .settings import *
+
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "local.sqlite3"}}
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "local_media"</code></pre>
+        </div>
+
+        <h3>Environment variables</h3>
+        <p>The project has no <code>.env</code> file, and the Django apps do not read custom environment variables. The only name in project code is the one <code>manage.py</code> sets when it is missing:</p>
+        <dl class="env-list">
+          <div>
+            <dt>DJANGO_SETTINGS_MODULE</dt>
+            <dd>Optional. <code>manage.py</code> uses <code>tedxatria.settings</code> when this is unset. The README does not export it. Each command below passes <code>--settings=tedxatria.local_settings</code> instead.</dd>
+          </div>
+        </dl>
+        <p><code>SECRET_KEY</code> is a literal in <code>settings.py</code>. <code>DEBUG</code> is <code>True</code>. <code>ALLOWED_HOSTS</code> is an empty list. None of those are read from the environment.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Migrate, seed, and start</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-run" aria-label="Copy start commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-run">python manage.py migrate --settings=tedxatria.local_settings
+python manage.py shell --settings=tedxatria.local_settings -c 'from seatselect.models import Seat; Seat.create_seats()'
+python manage.py createsuperuser --settings=tedxatria.local_settings
+python manage.py runserver --settings=tedxatria.local_settings</code></pre>
+        </div>
+        <p>Run these from the <code>tedxatria</code> directory that contains <code>manage.py</code>. <code>createsuperuser</code> asks for a username and password. That staff user is what <code>/admin/login/</code> accepts.</p>
+        <p>Then open:</p>
+        <ul class="route-list">
+          <li><code>http://127.0.0.1:8000/</code> homepage</li>
+          <li><code>http://127.0.0.1:8000/seatselect/</code> open seats</li>
+          <li><code>http://127.0.0.1:8000/ticketbook/</code> booking form</li>
+          <li><code>http://127.0.0.1:8000/admin/login/</code> staff login</li>
+          <li><code>http://127.0.0.1:8000/admin/dashboard/</code> seats and tickets</li>
+          <li><code>http://127.0.0.1:8000/django-admin/</code> Django admin</li>
+        </ul>
+        <p>After a booking, the app redirects to <code>/ticketbook/payment/&lt;ticket_id&gt;/</code> and then <code>/ticketbook/ticket/&lt;ticket_id&gt;/</code>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Python</strong>
+            <p>3.10–3.13 in the README. The checked-in <code>venv</code> was created with 3.12.0.</p>
+          </li>
+          <li>
+            <strong>Django</strong>
+            <p>README pin <code>Django&gt;=5.1,&lt;5.2</code>. <code>settings.py</code> says Django 5.1.6. Project package <code>tedxatria/tedxatria/</code>. Apps: <code>ticketbook</code>, <code>seatselect</code>, <code>emailconfirm</code>, <code>admin_panel</code>, <code>content</code>.</p>
+          </li>
+          <li>
+            <strong>SQLite</strong>
+            <p>Default file <code>tedxatria/db.sqlite3</code>. The README's local settings file switches that to <code>local.sqlite3</code> beside <code>manage.py</code>.</p>
+          </li>
+          <li>
+            <strong>qrcode and Pillow</strong>
+            <p><code>qrcode[pil]</code> in the README install line. <code>Ticket.save</code> calls <code>qrcode.make</code> and writes a PNG when <code>qr_code</code> is empty.</p>
+          </li>
+          <li>
+            <strong>Django templates</strong>
+            <p>HTML under each app's <code>templates/</code>. No frontend build. <code>STATIC_URL</code> is <code>/static/</code>. <code>STATIC_ROOT</code> is <code>tedxatria/staticfiles</code>.</p>
+          </li>
+          <li>
+            <strong>Console email</strong>
+            <p><code>EMAIL_BACKEND</code> is <code>django.core.mail.backends.console.EmailBackend</code>. <code>payment_page</code> sends subject <code>Your TedxAtriaIT Ticket Confirmation</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already visible in the code and the README, not a new feature list.</p>
+        </div>
+        <ol class="steps">
+          <li>Set <code>MEDIA_URL</code> and <code>MEDIA_ROOT</code> in <code>settings.py</code>, or check in a sample of the local settings file the README tells you to create. That file is not in the repo, and the default settings module cannot serve the ticket image.</li>
+          <li>Attach the QR file in <code>send_mail</code>, or change the body. The message says "Please present the attached QR code at entry" and the call passes no attachment. <code>emailconfirm</code> is in <code>INSTALLED_APPS</code> with an empty <code>models.py</code> and <code>views.py</code>. <code>settings.py</code> does not set <code>DEFAULT_FROM_EMAIL</code>, so Django uses <code>webmaster@localhost</code>.</li>
+          <li>Render <code>available_seats</code> on the booking form. <code>book_ticket</code> loads that queryset and <code>book_ticket.html</code> never prints it. The seat field is a free-text input. On the seat page, the booked class checks <code>seat.booked</code>, and the model field is <code>is_booked</code>. The view only passes unbooked rows, so the booked style does not run.</li>
+          <li>Load a countdown that uses the homepage date. <code>content/homepage.html</code> points a script tag at <code>navbar.js</code>, so the browser requests <code>/navbar.js</code>, which is not a URL in <code>tedxatria/urls.py</code>. <code>content/static/navbar.js</code> only toggles the menu. The timer code is in <code>content/static/script.js</code>, and the homepage does not include that file, so <code>#timer</code> stays <code>00:00:00:00</code>. That file counts toward March 15, 2025, 10:00:00, while the template says November 9, 2024. It also calls <code>preventDefault</code> on every <code>.nav-links</code> anchor, which would block <code>/ticketbook/</code> and <code>/seatselect/</code> if the page loaded it as written. The hero background asks for <code>hero-bg.jpg</code>, which is not in the repo. The speakers block is the text <code>[Speaker Images Placeholder]</code>. <code>book_ticket.html</code> links <code>static/static.css</code> as a relative URL, so from <code>/ticketbook/</code> the browser requests <code>/ticketbook/static/static.css</code> instead of <code>/static/static.css</code>.</li>
+          <li>Point the public Admin menu at the dashboard. The dropdown uses <code>#manage-seats</code>, <code>#view-tickets</code>, and <code>#cancel-reservations</code>, and Contact Us uses <code>#contact</code>. Those ids are not in the templates. The real controls are on <code>/admin/dashboard/</code> after a staff login. <code>AdminProfile</code> is never queried. A failed login redirects to the bare name <code>admin_login</code>, while the success redirect uses <code>admin_panel:admin_dashboard</code>.</li>
+          <li>Register <code>Ticket</code> and <code>Seat</code> in <code>admin.py</code>, or leave <code>/django-admin/</code> unused. Every <code>admin.py</code> is still the empty register stub, and every <code>tests.py</code> is an empty <code>TestCase</code>. There is no <code>requirements.txt</code>. A ticket row is inserted with a unique <code>seat_number</code> before Pay Now, and <code>is_booked</code> flips only in <code>payment_page</code>, so a second booking of that number can hit the unique constraint while the seat still looks free.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>

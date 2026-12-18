@@ -1,3 +1,5 @@
+**Live site:** https://siddhubn.github.io/TedxAtriaIT-v1.0/
+
 # TEDxAtriaIT Ticketing Demo
 
 A Django prototype for reserving event seats and issuing QR tickets. Attendees select an available seat, go through simulated checkout, and view a ticket. A custom admin panel manages seats and cancellations. The app uses Django templates, SQLite, and qrcode with Pillow.
